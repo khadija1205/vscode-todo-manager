@@ -2,6 +2,9 @@
 
 A beautiful, priority-based todo list manager that helps you stay organized while coding.
 
+# MarketPlace
+https://marketplace.visualstudio.com/items?itemName=khadija-dev.todo-manager
+
 ## Features
 
 -   **Priority-based organization** - High, Medium, Low priorities with color coding
