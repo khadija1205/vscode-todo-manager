@@ -1,0 +1,166 @@
+{
+    "name": "todo-manager",
+    "displayName": "Todo Manager",
+    "description": "A beautiful todo list manager for VS Code",
+    "version": "0.0.1",
+    "publisher": "khadija-dev",
+    "engines": {
+        "vscode": "^1.107.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "icon": "icon.png",
+    "activationEvents": [],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "todoManager",
+                    "title": "Todo Manager",
+                    "icon": "$(checklist)"
+                }
+            ]
+        },
+        "views": {
+            "todoManager": [
+                {
+                    "id": "todoView",
+                    "name": "My Todos",
+                    "icon": "$(checklist)"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "todoManager.addTodo",
+                "title": "Add Todo",
+                "icon": "$(add)",
+                "category": "Todo Manager"
+            },
+            {
+                "command": "todoManager.toggleTodo",
+                "title": "Toggle Todo",
+                "icon": "$(check)",
+                "category": "Todo Manager"
+            },
+            {
+                "command": "todoManager.deleteTodo",
+                "title": "Delete Todo",
+                "icon": "$(trash)",
+                "category": "Todo Manager"
+            },
+            {
+                "command": "todoManager.editTodo",
+                "title": "Edit Todo",
+                "icon": "$(edit)",
+                "category": "Todo Manager"
+            },
+            {
+                "command": "todoManager.refresh",
+                "title": "Refresh Todos",
+                "icon": "$(refresh)",
+                "category": "Todo Manager"
+            },
+            {
+                "command": "todoManager.filterAll",
+                "title": "Show All",
+                "icon": "$(list-unordered)",
+                "category": "Todo Manager"
+            },
+            {
+                "command": "todoManager.filterActive",
+                "title": "Show Active",
+                "icon": "$(circle-outline)",
+                "category": "Todo Manager"
+            },
+            {
+                "command": "todoManager.filterCompleted",
+                "title": "Show Completed",
+                "icon": "$(check-all)",
+                "category": "Todo Manager"
+            }
+        ],
+        "menus": {
+            "view/title": [
+                {
+                    "command": "todoManager.addTodo",
+                    "when": "view == todoView",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "todoManager.refresh",
+                    "when": "view == todoView",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "todoManager.filterAll",
+                    "when": "view == todoView",
+                    "group": "filters@1"
+                },
+                {
+                    "command": "todoManager.filterActive",
+                    "when": "view == todoView",
+                    "group": "filters@2"
+                },
+                {
+                    "command": "todoManager.filterCompleted",
+                    "when": "view == todoView",
+                    "group": "filters@3"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "todoManager.editTodo",
+                    "when": "view == todoView && viewItem == todo",
+                    "group": "inline@1"
+                },
+                {
+                    "command": "todoManager.deleteTodo",
+                    "when": "view == todoView && viewItem == todo",
+                    "group": "inline@2"
+                },
+                {
+                    "command": "todoManager.toggleTodo",
+                    "when": "view == todoView && viewItem == todo",
+                    "group": "actions@1"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "todoManager.addTodo",
+                "key": "ctrl+shift+t",
+                "mac": "cmd+shift+t",
+                "when": "!terminalFocus"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run package",
+        "compile": "npm run check-types && npm run lint && node esbuild.js",
+        "watch": "npm-run-all -p watch:*",
+        "watch:esbuild": "node esbuild.js --watch",
+        "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+        "package": "npm run check-types && npm run lint && node esbuild.js --production",
+        "compile-tests": "tsc -p . --outDir out",
+        "watch-tests": "tsc -p . -w --outDir out",
+        "pretest": "npm run compile-tests && npm run compile && npm run lint",
+        "check-types": "tsc --noEmit",
+        "lint": "eslint src",
+        "test": "vscode-test"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.107.0",
+        "@types/mocha": "^10.0.10",
+        "@types/node": "22.x",
+        "typescript-eslint": "^8.48.1",
+        "eslint": "^9.39.1",
+        "esbuild": "^0.27.1",
+        "npm-run-all": "^4.1.5",
+        "typescript": "^5.9.3",
+        "@vscode/test-cli": "^0.0.12",
+        "@vscode/test-electron": "^2.5.2"
+    }
+}
